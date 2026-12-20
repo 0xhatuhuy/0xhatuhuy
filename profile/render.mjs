@@ -12,11 +12,11 @@ const intro = `${config.name}. ${config.field}: ${config.focus}.`;
 const themes = {
   dark: {
     card: "#111B3A", line: "#2B4180", block: "#182650", text: "#F0EFE0", muted: "#9DB4DC",
-    faint: "#33497F", accent: "#83D7EA", onAccent: "#111B3A", sealInk: "#83D7EA",
+    accent: "#83D7EA", edge: "#4688BD", field: "#1A2954", sealInk: "#83D7EA",
   },
   light: {
     card: "#F0EFE0", line: "#B9C3D6", block: "#FAF9F0", text: "#304B8E", muted: "#4A5F95",
-    faint: "#B4BFD6", accent: "#304B8E", onAccent: "#F0EFE0", sealInk: "#304B8E",
+    accent: "#304B8E", edge: "#1B2C5A", field: "#E3E4DA", sealInk: "#304B8E",
   },
 };
 
@@ -35,7 +35,7 @@ ${body}
 </svg>
 `;
 
-// ---------- Header: the name as a selection in a hex editor ----------
+// ---------- Header: encrypted bytes that decode into the name ----------
 const font = {
   A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
   B: ["11110", "10001", "10001", "11110", "10001", "10001", "11110"],
@@ -86,39 +86,37 @@ const seal = (x, y, size, t) => `<g transform="translate(${x} ${y}) scale(${size
 
 function header(t) {
   const name = nameColumns(config.name);
-  const COLS = Math.max(49, name.length + 4);
-  const ROWS = 11, PAD = 20, TOP = 20, RH = 15;
-  const cw = (W - PAD * 2) / COLS;
-  const fs = Math.min(9.5, cw * 0.72);
-  const left = Math.floor((COLS - name.length) / 2);
-  const bytes = [...Buffer.from(config.name)].map((b) => b.toString(16).padStart(2, "0"));
-  let seed = 0x401000, n = 0;
-  const noise = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) >> 16 & 255).toString(16).padStart(2, "0");
-  const cx = (c) => PAD + c * cw + cw / 2;
-  const on = (c, r) => name[c - left]?.[r - 2] === "1";
+  const COLS = name.length + 4, ROWS = 11, PAD = 20, TOP = 20;
+  const pitch = (W - PAD * 2) / COLS, size = pitch - 2.4;
+  const START = 0.7, STEP = 0.028; // seconds: first column decodes, then one column per step
+  const x = (c) => (PAD + c * pitch + 1.2).toFixed(2), y = (r, dy = 0) => (TOP + r * pitch + dy).toFixed(2);
+  const cell = (c, r, dy, cls) => `<rect class="${cls}" x="${x(c)}" y="${y(r, dy)}" width="${size.toFixed(2)}" height="${size.toFixed(2)}" rx="2"/>`;
+  let seed = 0x401000;
+  const byte = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) >> 16 & 255).toString(16).padStart(2, "0");
 
-  // Selected cells, read row by row, spell the name over and over in ASCII.
-  const dim = [], lit = Array.from({ length: COLS }, () => "");
-  for (let r = 0; r < ROWS; r++) {
-    const y = TOP + r * RH, xs = [];
-    let chars = "";
-    for (let c = 0; c < COLS; c++) {
-      if (on(c, r)) {
-        const b = bytes[n++ % bytes.length];
-        lit[c] += `<rect x="${(cx(c) - cw / 2).toFixed(2)}" y="${y}" width="${(cw + 0.3).toFixed(2)}" height="${RH + 0.3}" fill="${t.accent}"/><text x="${cx(c).toFixed(2)}" y="${y + 10.8}" class="s">${b}</text>`;
-      } else {
-        chars += noise();
-        xs.push((cx(c) - fs * 0.6).toFixed(1), cx(c).toFixed(1));
-      }
-    }
-    dim.push(`<text class="d" y="${y + 10.8}" x="${xs.join(" ")}">${chars}</text>`);
+  const fs = pitch * 0.68;
+  const bytes = (c, cls) => {
+    const left = PAD + (c + 0.5) * pitch - fs * 0.6;
+    const at = Array.from({ length: ROWS }, () => `${left.toFixed(1)} ${(left + fs * 0.6).toFixed(1)}`).join(" ");
+    const down = Array.from({ length: ROWS }, (_, r) => `${y(r, pitch * 0.64)} ${y(r, pitch * 0.64)}`).join(" ");
+    return `<text class="${cls}" x="${at}" y="${down}">${Array.from({ length: ROWS }, byte).join("")}</text>`;
+  };
+
+  const field = [], noise = [], lit = [];
+  for (let c = 0; c < COLS; c++) {
+    const at = (START + c * STEP).toFixed(3);
+    for (let r = 0; r < ROWS; r++) field.push(cell(c, r, 0, "f"));
+    noise.push(`<g class="n" style="animation-duration:${at}s">${bytes(c, "a")}${bytes(c, "z")}</g>`);
+    const rows = [...(name[c - 2] ?? "")].flatMap((v, i) => (v === "1" ? [i + 2] : []));
+    if (rows.length) lit.push(`<g class="c" style="animation-delay:${at}s">${rows.map((r) => cell(c, r, 1.8, "e") + cell(c, r, -0.6, "l")).join("")}</g>`);
   }
-  const groups = lit.map((g, c) => g && `<g class="c" style="animation-delay:${(c * 0.025).toFixed(3)}s">${g}</g>`).join("\n");
-  const base = TOP + ROWS * RH + 18;
-  return svg(W, base + 74, t, intro,
-    `.d{font-size:${fs.toFixed(1)}px;fill:${t.faint}}.s{font-size:${fs.toFixed(1)}px;font-weight:700;fill:${t.onAccent};text-anchor:middle}
-.c{animation:sel .25s ease-out backwards}@keyframes sel{from{opacity:0}}`,
-    `${dim.join("\n")}\n${groups}
+  const base = TOP + ROWS * pitch + 18;
+  return svg(W, Math.round(base + 74), t, intro,
+    `.f{fill:${t.field}}.l{fill:${t.accent}}.e{fill:${t.edge}}
+.n{opacity:0;animation:n linear}@keyframes n{0%,100%{opacity:1}}
+.n text{font-size:${fs.toFixed(1)}px;fill:${t.muted}}.a{animation:k .22s steps(1) 12}.z{animation:k .22s steps(1) -.11s 12}@keyframes k{0%{opacity:1}50%,100%{opacity:0}}
+.c{animation:c .35s ease-out backwards}@keyframes c{from{opacity:0;transform:translateY(-7px)}}`,
+    `${field.join("")}\n${noise.join("\n")}\n${lit.join("\n")}
 ${seal(PAD, base, 54, t)}
 <text x="${PAD + 70}" y="${base + 23}" font-size="21" class="b">${esc(config.name)}</text>
 <text x="${PAD + 70}" y="${base + 46}" font-size="15.5" class="m">${esc(`${config.field}: ${config.focus}`)}</text>`);
