@@ -1,0 +1,22 @@
+{
+  "name": "Ha Tu Huy",
+  "field": "Cyber security",
+  "focus": "reverse engineering and malware analysis",
+  "tools": [
+    { "name": "Rust", "glyph": "fn" },
+    { "name": "Python", "glyph": "def" },
+    { "name": "Bash", "glyph": "#!" },
+    { "name": "Docker", "glyph": "FROM" }
+  ],
+  "analysis": {
+    "triage": "hash, strings, entropy",
+    "unpack": "dump, fix imports",
+    "static": "disassemble, read the code",
+    "dynamic": "run in a sandbox, trace calls",
+    "report": "indicators, detection rules"
+  },
+  "links": [
+    { "id": "github", "label": "GitHub", "text": "0xhatuhuy", "url": "https://github.com/0xhatuhuy" },
+    { "id": "email", "label": "Email", "text": "its.hatuhuy@gmail.com", "url": "mailto:its.hatuhuy@gmail.com" }
+  ]
+}

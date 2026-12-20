@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 70" role="img">
+<title>Email: its.hatuhuy@gmail.com</title>
+<style>
+text{font-family:ui-monospace,SFMono-Regular,"Cascadia Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;fill:#F0EFE0}
+.b{font-weight:700}.m{fill:#9DB4DC}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="343" height="69" rx="8" fill="#111B3A" stroke="#2B4180"/>
+<text x="20" y="29" font-size="13.5" class="m">Email</text>
+<text x="20" y="52" font-size="17" class="b">its.hatuhuy@gmail.com</text>
+</svg>

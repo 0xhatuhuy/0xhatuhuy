@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 158" role="img">
+<title>Tools: Rust, Python, Bash, Docker</title>
+<style>
+text{font-family:ui-monospace,SFMono-Regular,"Cascadia Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;fill:#F0EFE0}
+.b{font-weight:700}.m{fill:#9DB4DC}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="699" height="157" rx="8" fill="#111B3A" stroke="#2B4180"/>
+<text x="24" y="35" font-size="16" class="b">ls tools/</text>
+<rect x="24.0" y="52" width="154.0" height="84" rx="5" fill="#182650" stroke="#2B4180"/>
+<text x="101.0" y="94" font-size="28" class="b" text-anchor="middle" style="fill:#83D7EA">fn</text>
+<text x="101.0" y="121" font-size="15" text-anchor="middle">Rust</text>
+<rect x="190.0" y="52" width="154.0" height="84" rx="5" fill="#182650" stroke="#2B4180"/>
+<text x="267.0" y="94" font-size="28" class="b" text-anchor="middle" style="fill:#83D7EA">def</text>
+<text x="267.0" y="121" font-size="15" text-anchor="middle">Python</text>
+<rect x="356.0" y="52" width="154.0" height="84" rx="5" fill="#182650" stroke="#2B4180"/>
+<text x="433.0" y="94" font-size="28" class="b" text-anchor="middle" style="fill:#83D7EA">#!</text>
+<text x="433.0" y="121" font-size="15" text-anchor="middle">Bash</text>
+<rect x="522.0" y="52" width="154.0" height="84" rx="5" fill="#182650" stroke="#2B4180"/>
+<text x="599.0" y="94" font-size="28" class="b" text-anchor="middle" style="fill:#83D7EA">FROM</text>
+<text x="599.0" y="121" font-size="15" text-anchor="middle">Docker</text>
+</svg>

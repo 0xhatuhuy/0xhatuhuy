@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 372" role="img">
+<title>How a sample is analyzed: triage (hash, strings, entropy), unpack (dump, fix imports), static (disassemble, read the code), dynamic (run in a sandbox, trace calls), report (indicators, detection rules).</title>
+<style>
+text{font-family:ui-monospace,SFMono-Regular,"Cascadia Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;fill:#F0EFE0}
+.b{font-weight:700}.m{fill:#9DB4DC}
+.triage{animation:triage 9s linear infinite}@keyframes triage{0.00%,15.67%{stroke:#83D7EA;stroke-width:2.5}16.67%{stroke:#2B4180;stroke-width:1}33.33%,49.00%{stroke:#83D7EA;stroke-width:2.5}32.33%,50.00%{stroke:#2B4180;stroke-width:1}100%{stroke:#2B4180;stroke-width:1}}
+.unpack{animation:unpack 9s linear infinite}@keyframes unpack{0%{stroke:#2B4180;stroke-width:1}16.67%,32.33%{stroke:#83D7EA;stroke-width:2.5}15.67%,33.33%{stroke:#2B4180;stroke-width:1}100%{stroke:#2B4180;stroke-width:1}}
+.static{animation:static 9s linear infinite}@keyframes static{0%{stroke:#2B4180;stroke-width:1}50.00%,65.67%{stroke:#83D7EA;stroke-width:2.5}49.00%,66.67%{stroke:#2B4180;stroke-width:1}100%{stroke:#2B4180;stroke-width:1}}
+.dynamic{animation:dynamic 9s linear infinite}@keyframes dynamic{0%{stroke:#2B4180;stroke-width:1}66.67%,82.33%{stroke:#83D7EA;stroke-width:2.5}65.67%,83.33%{stroke:#2B4180;stroke-width:1}100%{stroke:#2B4180;stroke-width:1}}
+.report{animation:report 9s linear infinite}@keyframes report{0%{stroke:#2B4180;stroke-width:1}83.33%,99.00%{stroke:#83D7EA;stroke-width:2.5}82.33%,100.00%{stroke:#2B4180;stroke-width:1}100%{stroke:#2B4180;stroke-width:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="699" height="371" rx="8" fill="#111B3A" stroke="#2B4180"/>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#9DB4DC"/></marker></defs>
+<text x="24" y="35" font-size="16" class="b">analyze(sample)</text>
+<path d="M330 78H461" fill="none" stroke="#9DB4DC" stroke-width="1.5" marker-end="url(#a)"/><path d="M462 102H331" fill="none" stroke="#9DB4DC" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="396" y="71" font-size="12.5" class="m" text-anchor="middle">if packed</text>
+<text x="396" y="118" font-size="12.5" class="m" text-anchor="middle">again</text>
+<path d="M177 120V171" fill="none" stroke="#9DB4DC" stroke-width="1.5" marker-end="url(#a)"/><path d="M230 120V146H523V171" fill="none" stroke="#9DB4DC" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M177 234V260H300V285" fill="none" stroke="#9DB4DC" stroke-width="1.5" marker-end="url(#a)"/><path d="M523 234V260H400V285" fill="none" stroke="#9DB4DC" stroke-width="1.5" marker-end="url(#a)"/>
+<rect class="triage" x="60" y="58" width="270" height="62" rx="3" fill="#182650" stroke="#2B4180"/>
+<text x="74" y="83" font-size="15.5" class="b">triage</text>
+<text x="316" y="83" font-size="12" class="m" text-anchor="end">0x401000</text>
+<text x="74" y="105" font-size="14" class="m">hash, strings, entropy</text>
+<rect class="unpack" x="462" y="58" width="214" height="62" rx="3" fill="#182650" stroke="#2B4180"/>
+<text x="476" y="83" font-size="15.5" class="b">unpack</text>
+<text x="662" y="83" font-size="12" class="m" text-anchor="end">0x401040</text>
+<text x="476" y="105" font-size="14" class="m">dump, fix imports</text>
+<rect class="static" x="24" y="172" width="306" height="62" rx="3" fill="#182650" stroke="#2B4180"/>
+<text x="38" y="197" font-size="15.5" class="b">static</text>
+<text x="316" y="197" font-size="12" class="m" text-anchor="end">0x401080</text>
+<text x="38" y="219" font-size="14" class="m">disassemble, read the code</text>
+<rect class="dynamic" x="370" y="172" width="306" height="62" rx="3" fill="#182650" stroke="#2B4180"/>
+<text x="384" y="197" font-size="15.5" class="b">dynamic</text>
+<text x="662" y="197" font-size="12" class="m" text-anchor="end">0x4010c0</text>
+<text x="384" y="219" font-size="14" class="m">run in a sandbox, trace calls</text>
+<rect class="report" x="200" y="286" width="300" height="62" rx="3" fill="#182650" stroke="#2B4180"/>
+<text x="214" y="311" font-size="15.5" class="b">report</text>
+<text x="486" y="311" font-size="12" class="m" text-anchor="end">0x401100</text>
+<text x="214" y="333" font-size="14" class="m">indicators, detection rules</text>
+</svg>
